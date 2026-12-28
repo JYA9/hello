@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안재연 — 자기소개</title>
+  <style>
+    :root {
+      --ink: #111111;
+      --red: #d63c2f;
+      --blue: #2b59c3;
+      --yellow: #f2c518;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: clamp(20px, 4vw, 56px);
+      background: #f4f6f8;
+      color: #191919;
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+        "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas:
+        "tab1 hero"
+        "tab2 exp"
+        "tab3 ai"
+        "tab4 apps";
+      gap: 16px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tab {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(20px, 2.4vw, 32px);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(25, 25, 25, 0.04), 0 8px 24px rgba(25, 25, 25, 0.06);
+    }
+
+    .tab--red {
+      grid-area: tab1;
+      background: #0064ff;
+      color: #ffffff;
+    }
+
+    .tab--yellow {
+      grid-area: tab2;
+      background: #fff1e6;
+      color: #e8590c;
+    }
+
+    .tab--blue {
+      grid-area: tab3;
+      background: #e6f7ef;
+      color: #0b8a63;
+    }
+
+    .tab--black {
+      grid-area: tab4;
+      background: #111827;
+      color: #ffffff;
+    }
+
+    .hero {
+      grid-area: hero;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(24px, 4vw, 48px);
+    }
+
+    .exp {
+      grid-area: exp;
+    }
+
+    .ai {
+      grid-area: ai;
+    }
+
+    .apps {
+      grid-area: apps;
+    }
+
+    .cell {
+      min-width: 0;
+      padding: clamp(20px, 3vw, 44px);
+      background: var(--white);
+      border-radius: 20px;
+      box-shadow: 0 1px 2px rgba(25, 25, 25, 0.04), 0 8px 24px rgba(25, 25, 25, 0.05);
+    }
+
+    .eyebrow,
+    .label {
+      margin: 0 0 clamp(8px, 1.2vw, 14px);
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #6b7280;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 clamp(12px, 2vw, 20px);
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 30ch;
+      font-size: clamp(1.2rem, 2.2vw, 1.8rem);
+      font-weight: 500;
+      color: #3d3d3d;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 0;
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      font-weight: 600;
+      color: #6b7280;
+    }
+
+    .big-num {
+      margin: 0;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+    }
+
+    .small {
+      margin: 0;
+      font-size: clamp(1rem, 1.6vw, 1.3rem);
+      font-weight: 600;
+      line-height: 1.45;
+    }
+
+    h2 {
+      margin: 0 0 clamp(16px, 2.4vw, 28px);
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+    }
+
+    h3 {
+      margin: 0 0 clamp(8px, 1.2vw, 14px);
+      font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      font-size: clamp(1.05rem, 1.7vw, 1.4rem);
+      line-height: 1.5;
+    }
+
+    li + li {
+      margin-top: clamp(10px, 1.6vw, 18px);
+      padding-top: clamp(10px, 1.6vw, 18px);
+      border-top: 1px solid #eceef2;
+    }
+
+    .group + .group {
+      margin-top: clamp(20px, 3vw, 36px);
+      padding-top: clamp(20px, 3vw, 36px);
+      border-top: 1px solid #eceef2;
+    }
+
+    @media (max-width: 900px) {
+      .grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "hero"
+          "tab1"
+          "exp"
+          "tab2"
+          "ai"
+          "tab3"
+          "apps"
+          "tab4";
+      }
+
+      .tab {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 16px 24px;
+      }
+
+      .big-num {
+        font-size: 2rem;
+      }
+
+      h1 {
+        font-size: clamp(3rem, 16vw, 5rem);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <section class="cell hero" aria-labelledby="intro">
+      <div>
+        <p class="eyebrow">자기소개</p>
+        <h1 id="intro">안재연</h1>
+        <p class="lead">AI PM&amp;교육기획 분야 취준생이자 영어 회화 강사</p>
+      </div>
+      <p class="meta">포트폴리오 · 2026</p>
+    </section>
+
+    <aside class="tab tab--red" aria-label="이름과 소개">
+      <p class="big-num">01</p>
+      <p class="small">이름과<br>소개</p>
+    </aside>
+
+    <section class="cell exp" aria-labelledby="exp">
+      <h2 id="exp">주요 경험</h2>
+      <div class="group">
+        <h3>영어</h3>
+        <ul>
+          <li>성인 대상 영어 회화 지도 12개월</li>
+          <li>수능 지도 2년</li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>AI</h3>
+        <ul>
+          <li>바이브코딩으로 기후단체 웹사이트를 리뉴얼하고 운영 중</li>
+          <li>AI 캐릭터 채팅 서비스 이용 경험에 관한 논문을 공저해 국제 학회지 게재를 확정</li>
+        </ul>
+      </div>
+    </section>
+
+    <aside class="tab tab--yellow" aria-label="주요 경험">
+      <p class="big-num">02</p>
+      <p class="small">주요<br>경험</p>
+    </aside>
+
+    <section class="cell ai" aria-labelledby="ai">
+      <h2 id="ai">AI에게 맡기고 싶은 일</h2>
+      <ul>
+        <li>학생들의 역량과 관심사에 맞춘 영어 학습 콘텐츠를 큐레이팅하고 추천</li>
+        <li>기후단체 웹사이트 뉴스 란에 최신 기사를 자동 업데이트</li>
+      </ul>
+    </section>
+
+    <aside class="tab tab--blue" aria-label="AI에게 맡기고 싶은 일">
+      <p class="big-num">03</p>
+      <p class="small">AI에게<br>맡길 일</p>
+    </aside>
+
+    <section class="cell apps" aria-labelledby="apps">
+      <h2 id="apps">만들고 싶은 앱</h2>
+      <ul>
+        <li>매일 TPO에 맞춰 옷을 추천해주는 자동화 앱</li>
+        <li>재미있는 영어 콘텐츠를 공유하고 학습 동기를 높이는 앱</li>
+      </ul>
+    </section>
+
+    <aside class="tab tab--black" aria-label="만들고 싶은 앱">
+      <p class="big-num">04</p>
+      <p class="small">만들고<br>싶은 앱</p>
+    </aside>
+
+    </main>
+</body>
+</html>
